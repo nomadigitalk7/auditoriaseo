@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auditoría SEO Completa — JD Pro Painting & Services · NOMADIGITALK</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --violet:   #A855F7;
+      --purple:   #7C3AED;
+      --lilac:    #C084FC;
+      --void:     #0A0A0A;
+      --surface:  #111111;
+      --surface2: #161616;
+      --border:   #2A2A2A;
+      --white:    #FFFFFF;
+      --gray-hi:  #888888;
+      --gray-lo:  #555555;
+      --green:    #22c55e;
+      --amber:    #f59e0b;
+      --red:      #ef4444;
+      --blue:     #60a5fa;
+      --font:     'Space Grotesk', sans-serif;
+      --mono:     'DM Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--void);
+      color: var(--white);
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: rgba(10,10,10,0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 100;
+    }
+    .topbar-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .topbar-wordmark { font-family: var(--font); font-weight: 700; font-size: 15px; color: var(--white); }
+    .topbar-wordmark span { color: var(--violet); }
+    .topbar-right { display: flex; align-items: center; gap: 20px; }
+    .topbar-badge {
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--gray-lo);
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 6px;
+    }
+    .topbar-date { font-family: var(--mono); font-size: 11px; color: var(--gray-lo); }
+
+    /* ── INTRO / HEAD SECTION ── */
+    .intro {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 44px 40px 40px;
+      border-bottom: 1px solid var(--border);
+    }
+    .intro-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--violet);
+      margin-bottom: 8px;
+    }
+    .intro-title {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 28px;
+    }
+    .intro-q {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--violet);
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+    .intro-text {
+      font-size: 14px;
+      color: var(--gray-hi);
+      line-height: 1.7;
+      margin-bottom: 24px;
+      max-width: 700px;
+    }
+    .intro-benefits {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .intro-benefit {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--gray-hi);
+      line-height: 1.5;
+    }
+    .intro-benefit-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--violet);
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+
+    /* ── SECTION DIVIDER ── */
+    .section-sep {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 40px;
+      max-width: 1140px;
+      margin: 0 auto 0;
+    }
+    .section-sep-line { flex: 1; height: 1px; background: var(--border); }
+    .section-sep-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--violet);
+      padding: 6px 14px;
+      border: 1px solid rgba(168,85,247,0.3);
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    /* ══════════════════════════
+       SHARED REPORT STYLES
+    ══════════════════════════ */
+    .report { max-width: 1140px; margin: 0 auto; }
+
+    /* topbar-brand (original V1/V3 style, hidden — we use our topbar) */
+    .topbar-brand, .topbar-date-orig { display: none; }
+
+    /* ── HERO ── */
+    .hero { padding: 56px 40px 40px; }
+    .hero-eyebrow {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--violet); margin-bottom: 16px;
+    }
+    .hero-title { font-size: clamp(28px, 4vw, 44px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 8px; }
+    .hero-title .accent { color: var(--violet); }
+    .hero-url { font-family: var(--mono); font-size: 13px; color: var(--gray-hi); margin-bottom: 8px; }
+    .hero-version {
+      font-family: var(--mono); font-size: 11px; color: var(--violet);
+      background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.2);
+      padding: 3px 10px; border-radius: 6px; display: inline-block; margin-bottom: 28px;
+    }
+    .hero-version.v1 { color: var(--red); background: rgba(239,68,68,0.1); border-color: rgba(239,68,68,0.2); }
+
+    /* ── V1: SCORE BLOCK SOLO ── */
+    .score-block-solo {
+      display: flex; align-items: center; gap: 28px;
+      background: var(--surface); border: 2px solid var(--violet);
+      border-radius: 16px; padding: 28px 32px; margin-bottom: 24px;
+      box-shadow: 0 0 32px rgba(168,85,247,0.08);
+    }
+    .score-ring { width: 110px; height: 110px; position: relative; flex-shrink: 0; }
+    .score-ring svg { transform: rotate(-90deg); }
+    .score-ring-bg   { fill: none; stroke: var(--border); stroke-width: 9; }
+    .score-ring-fill { fill: none; stroke: var(--red); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 270; stroke-dashoffset: 220; }
+    .score-ring-fill.new { stroke: var(--violet); stroke-dashoffset: 59; }
+    .score-ring-fill.old { stroke: var(--gray-lo); stroke-dashoffset: 200; }
+    .score-number { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .score-value { font-family: var(--mono); font-size: 30px; font-weight: 500; line-height: 1; color: var(--violet); }
+    .score-value.old { color: var(--gray-lo); }
+    .score-value.new { color: var(--white); }
+    .score-max { font-family: var(--mono); font-size: 11px; color: var(--gray-hi); }
+    .score-meta { flex: 1; }
+    .score-tag { font-size: 10px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray-lo); margin-bottom: 6px; }
+    .score-label { font-size: 18px; font-weight: 700; color: var(--violet); letter-spacing: -0.01em; margin-bottom: 4px; }
+    .score-label-old { font-size: 18px; font-weight: 700; color: var(--gray-hi); letter-spacing: -0.01em; margin-bottom: 4px; }
+    .score-label-new { font-size: 18px; font-weight: 700; color: var(--violet); letter-spacing: -0.01em; margin-bottom: 4px; }
+    .score-sublabel { font-size: 12px; color: var(--gray-hi); line-height: 1.5; }
+    .alert-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.25);
+      color: var(--red); font-family: var(--mono); font-size: 13px; font-weight: 500;
+      padding: 6px 14px; border-radius: 100px; margin-top: 12px;
+    }
+    .delta-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.25);
+      color: var(--green); font-family: var(--mono); font-size: 13px; font-weight: 500;
+      padding: 6px 14px; border-radius: 100px; margin-top: 12px;
+    }
+
+    /* ── V3: SCORE COMPARISON ── */
+    .score-comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+    .score-block {
+      display: flex; align-items: center; gap: 28px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px 32px;
+    }
+    .score-block.current {
+      border-color: var(--violet);
+      box-shadow: 0 0 0 1px rgba(168,85,247,0.2), 0 0 32px rgba(168,85,247,0.08);
+    }
+
+    /* ── CRITICAL STRIP ── */
+    .critical-strip {
+      background: rgba(239,68,68,0.05); border: 1px solid rgba(239,68,68,0.2);
+      border-left: 4px solid var(--red); border-radius: 10px;
+      padding: 18px 24px; display: flex; align-items: center; gap: 16px; margin-bottom: 24px;
+    }
+    .critical-icon { font-size: 22px; flex-shrink: 0; }
+    .critical-title { font-size: 13px; font-weight: 600; color: var(--red); margin-bottom: 2px; }
+    .critical-desc  { font-size: 12px; color: var(--gray-hi); line-height: 1.5; }
+
+    /* ── PROGRESS STRIP ── */
+    .progress-strip {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px 32px; display: flex; align-items: center; gap: 32px;
+      margin-bottom: 48px; flex-wrap: wrap;
+    }
+    .progress-stat { text-align: center; }
+    .progress-stat-num { font-family: var(--mono); font-size: 24px; font-weight: 500; }
+    .progress-stat-num.red   { color: var(--red); }
+    .progress-stat-num.gray  { color: var(--gray-lo); }
+    .progress-stat-num.green { color: var(--green); }
+    .progress-stat-num.amber { color: var(--amber); }
+    .progress-stat-label { font-size: 11px; color: var(--gray-lo); margin-top: 2px; }
+    .progress-divider { width: 1px; height: 40px; background: var(--border); }
+
+    /* ── SECTION LABEL ── */
+    .section-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray-lo); margin-bottom: 20px; padding-top: 8px; }
+
+    /* ── PRIORITY BOXES ── */
+    .priority-boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 48px; }
+    .priority-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .priority-box.critical { border-color: var(--red); border-left: 4px solid var(--red); }
+    .priority-title { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); margin-bottom: 8px; }
+    .priority-count { font-family: var(--mono); font-size: 28px; font-weight: 500; color: var(--red); margin-bottom: 4px; }
+    .priority-desc { font-size: 12px; color: var(--gray-hi); line-height: 1.5; }
+
+    /* ── CATEGORIES GRID ── */
+    .content { padding: 0 40px 80px; }
+    .categories-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 48px; }
+    .cat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .cat-icon { font-size: 18px; margin-bottom: 8px; }
+    .cat-name { font-size: 11px; font-weight: 500; color: var(--gray-hi); letter-spacing: 0.03em; margin-bottom: 10px; line-height: 1.3; }
+    .cat-score-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .cat-score-num { font-family: var(--mono); font-size: 24px; font-weight: 500; color: var(--white); }
+    .cat-bar-wrap { flex: 1; margin-left: 10px; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    .cat-bar-fill { height: 100%; border-radius: 2px; }
+    .cat-bar-fill.red    { background: var(--red); }
+    .cat-bar-fill.amber  { background: var(--amber); }
+    .cat-bar-fill.green  { background: var(--green); }
+    .cat-bar-fill.violet { background: var(--violet); }
+    .cat-delta { font-family: var(--mono); font-size: 10px; color: var(--red); margin-top: 4px; }
+    .cat-delta.good { color: var(--green); }
+    .cat-delta.same { color: var(--gray-lo); }
+
+    /* ── TASKS TABLE ── */
+    .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 48px; }
+    table { width: 100%; border-collapse: collapse; }
+    thead th {
+      background: var(--surface2); font-family: var(--mono); font-size: 10px; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray-lo);
+      padding: 14px 20px; text-align: left; border-bottom: 1px solid var(--border);
+    }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr.done { opacity: 0.55; }
+    tbody tr:hover { background: rgba(168,85,247,0.04); }
+    tbody td { padding: 13px 20px; font-size: 13px; vertical-align: middle; }
+    .status-badge { font-family: var(--mono); font-size: 11px; padding: 3px 9px; border-radius: 6px; display: inline-block; white-space: nowrap; }
+    .status-todo     { background: rgba(239,68,68,0.1);  color: var(--red);   border: 1px solid rgba(239,68,68,0.25); }
+    .status-done     { background: rgba(34,197,94,0.1);  color: var(--green); border: 1px solid rgba(34,197,94,0.25); }
+    .status-pending  { background: rgba(245,158,11,0.1); color: var(--amber); border: 1px solid rgba(245,158,11,0.25); }
+    .status-progress { background: rgba(96,165,250,0.1); color: var(--blue);  border: 1px solid rgba(96,165,250,0.25); }
+    .impact-critical { background: rgba(239,68,68,0.1);  color: var(--red);   border: 1px solid rgba(239,68,68,0.25);  font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 6px; display: inline-block; }
+    .impact-high     { background: rgba(245,158,11,0.1); color: var(--amber); border: 1px solid rgba(245,158,11,0.25); font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 6px; display: inline-block; }
+    .impact-medium   { background: rgba(96,165,250,0.1); color: var(--blue);  border: 1px solid rgba(96,165,250,0.25); font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 6px; display: inline-block; }
+    .task-name { font-size: 13px; color: var(--white); }
+    .task-name.done { text-decoration: line-through; color: var(--gray-hi); }
+    .task-note { font-size: 11px; color: var(--gray-lo); margin-top: 2px; }
+
+    /* ── NEXT STEPS ── */
+    .nextsteps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 48px; }
+    .ns-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+    .ns-step { font-family: var(--mono); font-size: 11px; color: var(--violet); margin-bottom: 8px; letter-spacing: 0.1em; }
+    .ns-title { font-size: 14px; font-weight: 500; color: var(--white); margin-bottom: 6px; }
+    .ns-desc { font-size: 12px; color: var(--gray-hi); line-height: 1.55; }
+    .ns-impact { font-family: var(--mono); font-size: 11px; margin-top: 12px; }
+    .ns-impact.high   { color: var(--amber); }
+    .ns-impact.medium { color: var(--blue); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-brand { display: flex; align-items: center; gap: 10px; }
+    .footer-wordmark { font-family: var(--font); font-size: 13px; font-weight: 700; color: var(--gray-lo); }
+    .footer-wordmark span { color: var(--violet); }
+    .footer-tagline { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray-lo); }
+    .footer-note { font-family: var(--mono); font-size: 11px; color: var(--gray-lo); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .topbar, .intro, .content, footer { padding-left: 20px; padding-right: 20px; }
+      .hero { padding-left: 20px; padding-right: 20px; }
+      .section-sep { padding-left: 20px; padding-right: 20px; }
+      .score-comparison   { grid-template-columns: 1fr; }
+      .categories-grid    { grid-template-columns: repeat(2,1fr); }
+      .priority-boxes     { grid-template-columns: 1fr; }
+      .nextsteps          { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .intro-title        { font-size: 36px; }
+      .score-block-solo   { flex-direction: column; text-align: center; }
+      .score-block        { flex-direction: column; text-align: center; }
+      .categories-grid    { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     TOPBAR
+══════════════════════════════════════ -->
+<div class="topbar">
+  <a href="#" class="topbar-logo">
+    <svg width="28" height="28" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="10,10 70,10 90,90 10,90" fill="none" stroke="#2A2A2A" stroke-width="1.5" stroke-linejoin="round"/>
+      <line x1="10" y1="10" x2="10" y2="90" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="10" y1="10" x2="90" y2="90" stroke="#A855F7" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="50" y1="50" x2="70" y2="10" stroke="#A855F7" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="10" cy="10" r="5.5" fill="#A855F7"/>
+      <circle cx="50" cy="50" r="4" fill="#A855F7"/>
+      <circle cx="70" cy="10" r="4" fill="#C084FC"/>
+      <circle cx="90" cy="90" r="5.5" fill="#A855F7"/>
+    </svg>
+    <div class="topbar-wordmark">NOMA<span>DIGITALK</span></div>
+  </a>
+  <div class="topbar-right">
+    <span class="topbar-badge">Diagnóstico Digital</span>
+    <span class="topbar-date">mayo 2026 · JD Pro Painting</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     INTRO / HEAD
+══════════════════════════════════════ -->
+<div class="intro">
+  <div class="intro-tag">Diagnóstico Digital</div>
+  <h1 class="intro-title">Auditoría SEO</h1>
+
+  <p class="intro-q">¿Qué es?</p>
+  <p class="intro-text">
+    Un análisis completo de tu sitio web para detectar qué está impidiendo que aparezca mejor posicionado en Google y otros buscadores.<br><br>
+    Sirve para encontrar errores técnicos, problemas de contenido y oportunidades de mejora que están afectando tu visibilidad online.
+  </p>
+
+  <p class="intro-q">¿Qué mejora?</p>
+  <div class="intro-benefits">
+    <div class="intro-benefit"><div class="intro-benefit-dot"></div>Mejor posicionamiento en buscadores</div>
+    <div class="intro-benefit"><div class="intro-benefit-dot"></div>Más tráfico orgánico — más visitas sin pagar anuncios</div>
+    <div class="intro-benefit"><div class="intro-benefit-dot"></div>Mejor experiencia para tus usuarios</div>
+    <div class="intro-benefit"><div class="intro-benefit-dot"></div>Mayor probabilidad de generar clientes o ventas desde tu web</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SEPARADOR V1
+══════════════════════════════════════ -->
+<div class="section-sep" style="padding-top:48px; padding-bottom:0;">
+  <div class="section-sep-line"></div>
+  <div class="section-sep-label">V1 — Diagnóstico inicial · 15 mayo 2026</div>
+  <div class="section-sep-line"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     V1 — DIAGNÓSTICO INICIAL
+══════════════════════════════════════ -->
+<div class="report">
+
+  <div class="hero">
+    <div class="hero-eyebrow">Informe de Auditoría SEO — Diagnóstico inicial (V1)</div>
+    <h2 class="hero-title">JD Pro <span class="accent">Painting</span><br>& Services</h2>
+    <div class="hero-url">jdpropaintingandservices.com</div>
+    <div class="hero-version v1">v1.0 — Diagnóstico del 15/05/2026</div>
+
+    <div class="score-block-solo">
+      <div class="score-ring">
+        <svg viewBox="0 0 110 110" width="110" height="110">
+          <circle class="score-ring-bg"   cx="55" cy="55" r="43"/>
+          <circle class="score-ring-fill" cx="55" cy="55" r="43"/>
+        </svg>
+        <div class="score-number">
+          <span class="score-value">26</span>
+          <span class="score-max">/100</span>
+        </div>
+      </div>
+      <div class="score-meta">
+        <div class="score-tag">Score inicial</div>
+        <div class="score-label">Crítico — Necesita acción urgente</div>
+        <div class="score-sublabel">El sitio no está optimizado para motores de búsqueda. Sin meta tags esenciales, sin schema, sin robots.txt, sin sitemap, sin Google Business. Invisible para clientes potenciales.</div>
+        <div class="alert-badge">⚠️ 13 correcciones críticas encontradas</div>
+      </div>
+    </div>
+
+    <div class="critical-strip">
+      <div class="critical-icon">🔴</div>
+      <div>
+        <div class="critical-title">Problemas críticos detectados</div>
+        <div class="critical-desc">El sitio tiene infraestructura SEO deficiente. No aparece en Google Maps, sin reseñas verificadas, sin meta tags optimizadas, sin schema LocalBusiness. Resultado: 0 visibilidad en búsquedas locales.</div>
+      </div>
+    </div>
+
+    <div class="progress-strip">
+      <div class="progress-stat">
+        <div class="progress-stat-num red">0</div>
+        <div class="progress-stat-label">Completadas</div>
+      </div>
+      <div class="progress-divider"></div>
+      <div class="progress-stat">
+        <div class="progress-stat-num red">13</div>
+        <div class="progress-stat-label">Pendientes</div>
+      </div>
+      <div class="progress-divider"></div>
+      <div class="progress-stat">
+        <div class="progress-stat-num gray">0%</div>
+        <div class="progress-stat-label">Progreso</div>
+      </div>
+      <div class="progress-divider"></div>
+      <div class="progress-stat">
+        <div class="progress-stat-num red">~50</div>
+        <div class="progress-stat-label">Puntos ganables</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="section-label">Distribución de correcciones necesarias</div>
+    <div class="priority-boxes">
+      <div class="priority-box critical">
+        <div class="priority-title">Críticas</div>
+        <div class="priority-count">8</div>
+        <div class="priority-desc">Sin estas correcciones, será invisible en Google. Impacto máximo en SEO local.</div>
+      </div>
+      <div class="priority-box">
+        <div class="priority-title" style="color:var(--amber)">Altas</div>
+        <div class="priority-count" style="color:var(--amber)">3</div>
+        <div class="priority-desc">Mejorar relevancia en búsquedas. Impactan significativamente el CTR y conversiones.</div>
+      </div>
+      <div class="priority-box">
+        <div class="priority-title" style="color:var(--blue)">Medias</div>
+        <div class="priority-count" style="color:var(--blue)">2</div>
+        <div class="priority-desc">Optimizar experiencia de usuario. Impactan velocidad y Core Web Vitals.</div>
+      </div>
+    </div>
+
+    <div class="section-label">Puntuación actual por categoría</div>
+    <div class="categories-grid">
+      <div class="cat-card">
+        <div class="cat-icon">🏷️</div>
+        <div class="cat-name">Meta Tags & On-Page</div>
+        <div class="cat-score-row"><span class="cat-score-num">20</span><div class="cat-bar-wrap"><div class="cat-bar-fill red" style="width:20%"></div></div></div>
+        <div class="cat-delta">Crítico — falta descripción optimizada</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">📐</div>
+        <div class="cat-name">Estructura de Headings</div>
+        <div class="cat-score-row"><span class="cat-score-num">60</span><div class="cat-bar-wrap"><div class="cat-bar-fill amber" style="width:60%"></div></div></div>
+        <div class="cat-delta">H1 sin keywords locales</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">🖼️</div>
+        <div class="cat-name">Imágenes & Media</div>
+        <div class="cat-score-row"><span class="cat-score-num">40</span><div class="cat-bar-wrap"><div class="cat-bar-fill red" style="width:40%"></div></div></div>
+        <div class="cat-delta">424 imágenes sin alt text</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">⚙️</div>
+        <div class="cat-name">SEO Técnico</div>
+        <div class="cat-score-row"><span class="cat-score-num">10</span><div class="cat-bar-wrap"><div class="cat-bar-fill red" style="width:10%"></div></div></div>
+        <div class="cat-delta">Sin robots.txt ni sitemap</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">📣</div>
+        <div class="cat-name">Open Graph & Social</div>
+        <div class="cat-score-row"><span class="cat-score-num">5</span><div class="cat-bar-wrap"><div class="cat-bar-fill red" style="width:5%"></div></div></div>
+        <div class="cat-delta">Sin meta etiquetas sociales</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">🧩</div>
+        <div class="cat-name">Schema Estructurado</div>
+        <div class="cat-score-row"><span class="cat-score-num">0</span><div class="cat-bar-wrap"><div class="cat-bar-fill red" style="width:0%"></div></div></div>
+        <div class="cat-delta">Sin JSON-LD ni LocalBusiness</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">📍</div>
+        <div class="cat-name">SEO Local</div>
+        <div class="cat-score-row"><span class="cat-score-num">30</span><div class="cat-bar-wrap"><div class="cat-bar-fill red" style="width:30%"></div></div></div>
+        <div class="cat-delta">Google Business no verificado</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">✍️</div>
+        <div class="cat-name">Contenido & Keywords</div>
+        <div class="cat-score-row"><span class="cat-score-num">40</span><div class="cat-bar-wrap"><div class="cat-bar-fill red" style="width:40%"></div></div></div>
+        <div class="cat-delta">Sin keywords locales en body</div>
+      </div>
+    </div>
+
+    <div class="section-label">Lista completa de correcciones necesarias (13 en total)</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Estado</th><th>Corrección</th><th>Categoría</th><th>Impacto</th></tr></thead>
+        <tbody>
+          <tr><td><span class="status-badge status-todo">✗ Pendiente</span></td><td><div class="task-name">robots.txt crear y deploying</div><div class="task-note">Crear archivo robots.txt y subirlo a raíz del dominio</div></td><td><span style="font-family:var(--mono);font-size:11px;color:var(--gray-lo)">SEO Técnico</span></td><td><span class="impact-critical">CRÍTICO</span></td></tr>
+          <tr><td><span class="status-badge status-todo">✗ Pendiente</span></td><td><div class="task-name">sitemap.xml crear, deploying y enviar a Google Search Console</div><div class="task-note">Generar sitemap con todas las URLs y avisar a Google</div></td><td><span style="font-family:var(--mono);font-size:11px;color:var(--gray-lo)">SEO Técnico</span></td><td><span class="impact-critical">CRÍTICO</span></td></tr>
+          <tr><td><span class="status-badge status-todo">✗ Pendiente</span></td><td><div class="task-name">Meta description optimizada con keywords locales</div><div class="task-note">150-160 caracteres con "Painting Contractor", "Palm Springs", "Florida", teléfono o CTA</div></td><td><span style="font-family:var(--mono);font-size:11px;color:var(--gray-lo)">Meta Tags</span></td><td><span class="impact-critical">CRÍTICO</span></td></tr>
+          <tr><td><span class="status-badge status-todo">✗ Pendiente</span></td><td><div class="task-name">Schema LocalBusiness JSON-LD</div><div class="task-note">Agregar JSON-LD con LocalBusiness schema incluyendo dirección, teléfono, ubicación GPS, horarios, redes sociales</div></td><td><span style="font-family:var(--mono);font-size:11px;color:var(--gray-lo)">Schema</span></td><td><span class="impact-critical">CRÍTICO</span></td></tr>
+          <tr><td><span class="status-badge status-todo">✗ Pendiente</span></td><td><div class="task-name">Open Graph + Twitter Cards meta tags</div><div class="task-note">og:title, og:description, og:image, og:url, og:type + twitter:card, twitter:title, twitter:description, twitter:image</div></td><td><span style="font-family:var(--mono);font-size:11px;color:var(--gray-lo)">Open Graph</span></td><td><span class="impact-critical">CRÍTICO</span></td></tr>
+          <tr><td><span class="status-badge status-todo">✗ Pendiente</span></td><td><div class="task-name">Agregar lang="en" y canonical URL</div><div class="task-note">&lt;html lang="en"&gt; + &lt;link rel="canonical" href="https://jdpropaintingandservices.com"&gt;</div></td><td><span style="font-family:var(--mono);font-size:11px;color:var(--gray-lo)">Meta Tags</span></td><td><span class="impact-critical">CRÍTICO</span></td></tr>
+          <tr><td><span class="status-badge status-todo">✗ Pendiente</span></td><td><div class="task-name">H1 con keywords locales y CTX</div><div class="task-note">Cambiar H1 a "Painting Contractor in Palm Springs, FL | JD Pro Painting & Services"</div></td><td><span style="font-family:var(--mono);font-size:11px;color:var(--gray-lo)">Headings</span></td><td><span class="impact-high">ALTO</span></td></tr>
+          <tr><td><span class="status-badge status-todo">✗ Pendiente</span></td><td><div class="task-name">Google Business Profile — crear, verificar y subir fotos de trabajos</div><div class="task-note">Crear perfil en Google Business, verificación (SMS/teléfono), subir 10+ fotos de proyectos completados, agregar descripción, horarios, teléfono</div></td><td><span style="font-family:var(--mono);font-size:11px;color:var(--gray-lo)">SEO Local</span></td><td><span class="impact-critical">CRÍTICO</span></td></tr>
+          <tr><td><span class="status-badge status-todo">✗ Pendiente</span></td><td><div class="task-name">Mejorar alt text de 424 imágenes</div><div class="task-note">Agregar alt text descriptivos con keywords locales a todas las imágenes en gallery.html (324 imágenes) e index.html (7 imágenes)</div></td><td><span style="font-family:var(--mono);font-size:11px;color:var(--gray-lo)">Imágenes</span></td><td><span class="impact-high">ALTO</span></td></tr>
+          <tr><td><span class="status-badge status-todo">✗ Pendiente</span></td><td><div class="task-name">Agregar keywords locales en cuerpo de texto (6 secciones)</div><div class="task-note">Incluir "Palm Springs", "painting contractor", "residential", "commercial" en Residential, Commercial, Spray, How It Works, Contact, Fast Turnaround sections</div></td><td><span style="font-family:var(--mono);font-size:11px;color:var(--gray-lo)">Contenido</span></td><td><span class="impact-high">ALTO</span></td></tr>
+          <tr><td><span class="status-badge status-todo">✗ Pendiente</span></td><td><div class="task-name">Schema AggregateRating + Reviews (cuando tengas reseñas reales)</div><div class="task-note">Marcar los testimonios con schema AggregateRating para activar estrellas en Google. Requiere mínimo 3 reseñas verificadas en Google Business</div></td><td><span style="font-family:var(--mono);font-size:11px;color:var(--gray-lo)">Schema</span></td><td><span class="impact-high">ALTO</span></td></tr>
+          <tr><td><span class="status-badge status-todo">✗ Pendiente</span></td><td><div class="task-name">Optimización de imágenes (WebP + lazy loading)</div><div class="task-note">Convertir 424 imágenes a WebP, agregar lazy loading (loading="lazy"), implementar responsive images. Mejora velocidad de carga y Core Web Vitals.</div></td><td><span style="font-family:var(--mono);font-size:11px;color:var(--gray-lo)">Imágenes</span></td><td><span class="impact-medium">MEDIO</span></td></tr>
+          <tr><td><span class="status-badge status-todo">✗ Pendiente</span></td><td><div class="task-name">Conseguir primeras 3 reseñas en Google Business</div><div class="task-note">Una vez verificado el perfil, enviar link de reseñas a clientes principales (Sarah M., Mike R., Jennifer L.) para conseguir reseñas de 5 estrellas</div></td><td><span style="font-family:var(--mono);font-size:11px;color:var(--gray-lo)">SEO Local</span></td><td><span class="impact-critical">CRÍTICO</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SEPARADOR V3
+══════════════════════════════════════ -->
+<div class="section-sep" style="padding-bottom:0;">
+  <div class="section-sep-line"></div>
+  <div class="section-sep-label">V3 — Resultados · 20 mayo 2026</div>
+  <div class="section-sep-line"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     V3 — CORRECCIONES Y RESULTADOS
+══════════════════════════════════════ -->
+<div class="report">
+
+  <div class="hero">
+    <div class="hero-eyebrow">Informe de Auditoría SEO — Progreso</div>
+    <h2 class="hero-title">JD Pro <span class="accent">Painting</span><br>& Services</h2>
+    <div class="hero-url">jdpropaintingandservices.com</div>
+    <div class="hero-version">v3.0 — Sesión del 20/05/2026</div>
+
+    <div class="score-comparison">
+      <div class="score-block">
+        <div class="score-ring">
+          <svg viewBox="0 0 110 110" width="110" height="110">
+            <circle class="score-ring-bg"   cx="55" cy="55" r="43"/>
+            <circle class="score-ring-fill old" cx="55" cy="55" r="43"/>
+          </svg>
+          <div class="score-number">
+            <span class="score-value old">26</span>
+            <span class="score-max">/100</span>
+          </div>
+        </div>
+        <div class="score-meta">
+          <div class="score-tag">Score inicial</div>
+          <div class="score-label-old">Necesitaba trabajo urgente</div>
+          <div class="score-sublabel">Sin meta tags, sin schema, sin robots.txt, sin sitemap, sin Google Business</div>
+        </div>
+      </div>
+      <div class="score-block current">
+        <div class="score-ring">
+          <svg viewBox="0 0 110 110" width="110" height="110">
+            <circle class="score-ring-bg"   cx="55" cy="55" r="43"/>
+            <circle class="score-ring-fill new" cx="55" cy="55" r="43"/>
+          </svg>
+          <div class="score-number">
+            <span class="score-value new">78</span>
+            <span class="score-max">/100</span>
+          </div>
+        </div>
+        <div class="score-meta">
+          <div class="score-tag">Score actual</div>
+          <div class="score-label-new">Excelente progreso</div>
+          <div class="score-sublabel">10 de 13 correcciones aplicadas — progreso continuo</div>
+          <div class="delta-badge">▲ +52 puntos en 1 sesión</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-strip">
+      <div class="progress-stat">
+        <div class="progress-stat-num green">10</div>
+        <div class="progress-stat-label">Completadas</div>
+      </div>
+      <div class="progress-divider"></div>
+      <div class="progress-stat">
+        <div class="progress-stat-num amber">1</div>
+        <div class="progress-stat-label">En progreso</div>
+      </div>
+      <div class="progress-divider"></div>
+      <div class="progress-stat">
+        <div class="progress-stat-num gray">2</div>
+        <div class="progress-stat-label">Pendientes</div>
+      </div>
+      <div class="progress-divider"></div>
+      <div class="progress-stat">
+        <div class="progress-stat-num" style="color:var(--violet)">+52</div>
+        <div class="progress-stat-label">Puntos ganados</div>
+      </div>
+      <div class="progress-divider"></div>
+      <div class="progress-stat">
+        <div class="progress-stat-num" style="color:var(--lilac)">~85</div>
+        <div class="progress-stat-label">Score potencial final</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="section-label">Puntuación por categoría — antes vs. ahora</div>
+    <div class="categories-grid">
+      <div class="cat-card">
+        <div class="cat-icon">🏷️</div>
+        <div class="cat-name">Meta Tags & On-Page</div>
+        <div class="cat-score-row"><span class="cat-score-num">85</span><div class="cat-bar-wrap"><div class="cat-bar-fill green" style="width:85%"></div></div></div>
+        <div class="cat-delta good">▲ +65 pts (era 20)</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">📐</div>
+        <div class="cat-name">Estructura de Headings</div>
+        <div class="cat-score-row"><span class="cat-score-num">75</span><div class="cat-bar-wrap"><div class="cat-bar-fill violet" style="width:75%"></div></div></div>
+        <div class="cat-delta good">▲ +15 pts (era 60)</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">🖼️</div>
+        <div class="cat-name">Imágenes & Media</div>
+        <div class="cat-score-row"><span class="cat-score-num">65</span><div class="cat-bar-wrap"><div class="cat-bar-fill amber" style="width:65%"></div></div></div>
+        <div class="cat-delta good">▲ +25 pts (era 40)</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">⚙️</div>
+        <div class="cat-name">SEO Técnico</div>
+        <div class="cat-score-row"><span class="cat-score-num">75</span><div class="cat-bar-wrap"><div class="cat-bar-fill violet" style="width:75%"></div></div></div>
+        <div class="cat-delta good">▲ +65 pts (era 10)</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">📣</div>
+        <div class="cat-name">Open Graph & Social</div>
+        <div class="cat-score-row"><span class="cat-score-num">90</span><div class="cat-bar-wrap"><div class="cat-bar-fill green" style="width:90%"></div></div></div>
+        <div class="cat-delta good">▲ +85 pts (era 05)</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">🧩</div>
+        <div class="cat-name">Schema Estructurado</div>
+        <div class="cat-score-row"><span class="cat-score-num">60</span><div class="cat-bar-wrap"><div class="cat-bar-fill amber" style="width:60%"></div></div></div>
+        <div class="cat-delta good">▲ +60 pts (era 00)</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">📍</div>
+        <div class="cat-name">SEO Local</div>
+        <div class="cat-score-row"><span class="cat-score-num">65</span><div class="cat-bar-wrap"><div class="cat-bar-fill amber" style="width:65%"></div></div></div>
+        <div class="cat-delta good">▲ +35 pts (era 30)</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">✍️</div>
+        <div class="cat-name">Contenido & Keywords</div>
+        <div class="cat-score-row"><span class="cat-score-num">75</span><div class="cat-bar-wrap"><div class="cat-bar-fill violet" style="width:75%"></div></div></div>
+        <div class="cat-delta good">▲ +35 pts (era 40)</div>
+      </div>
+    </div>
+
+    <div class="section-label">Estado de todas las correcciones</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Estado</th><th>Corrección</th><th>Categoría</th><th>Impacto</th></tr></thead>
+        <tbody>
+          <tr class="done"><td><span class="status-badge status-done">✓ Hecho</span></td><td><div class="task-name done">robots.txt creado y live</div><div class="task-note">jdpropaintingandservices.com/robots.txt → 200 OK</div></td><td><span style="font-family:var(--mono);font-size:11px;color:var(--gray-lo)">SEO Técnico</span></td><td><span class="impact-critical">CRÍTICO</span></td></tr>
+          <tr class="done"><td><span class="status-badge status-done">✓ Hecho</span></td><td><div class="task-name done">sitemap.xml creado, live y enviado a Google</div><div class="task-note">Enviado via Google Search Console</div></td><td><span style="font-family:var(--mono);font-size:11px;color:var(--gray-lo)">SEO Técnico</span></td><td><span class="impact-critical">CRÍTICO</span></td></tr>
+          <tr class="done"><td><span class="status-badge status-done">✓ Hecho</span></td><td><div class="task-name done">Meta description optimizada</div><div class="task-note">"Professional painting contractor in Florida…" — con keywords locales</div></td><td><span style="font-family:var(--mono);font-size:11px;color:var(--gray-lo)">Meta Tags</span></td><td><span class="impact-critical">CRÍTICO</span></td></tr>
+          <tr class="done"><td><span class="status-badge status-done">✓ Hecho</span></td><td><div class="task-name done">Schema LocalBusiness JSON-LD</div><div class="task-note">Con dirección Palm Springs, FL, teléfono y redes sociales</div></td><td><span style="font-family:var(--mono);font-size:11px;color:var(--gray-lo)">Schema</span></td><td><span class="impact-critical">CRÍTICO</span></td></tr>
+          <tr class="done"><td><span class="status-badge status-done">✓ Hecho</span></td><td><div class="task-name done">Open Graph + Twitter Cards</div><div class="task-note">og:title, og:description, og:image, og:url, og:type + twitter:card</div></td><td><span style="font-family:var(--mono);font-size:11px;color:var(--gray-lo)">Open Graph</span></td><td><span class="impact-critical">CRÍTICO</span></td></tr>
+          <tr class="done"><td><span class="status-badge status-done">✓ Hecho</span></td><td><div class="task-name done">lang="en" y canonical URL</div><div class="task-note">&lt;html lang="en"&gt; + &lt;link rel="canonical"&gt;</div></td><td><span style="font-family:var(--mono);font-size:11px;color:var(--gray-lo)">Meta Tags</span></td><td><span class="impact-critical">CRÍTICO</span></td></tr>
+          <tr class="done"><td><span class="status-badge status-done">✓ Hecho</span></td><td><div class="task-name done">H1 con keywords locales</div><div class="task-note">"Painting Contractor in Palm Springs, FL | JD Pro Painting & Services"</div></td><td><span style="font-family:var(--mono);font-size:11px;color:var(--gray-lo)">Headings</span></td><td><span class="impact-high">ALTO</span></td></tr>
+          <tr class="done"><td><span class="status-badge status-done">✓ Hecho</span></td><td><div class="task-name done">Google Business Profile — verificación de video</div><div class="task-note">Perfil verificado exitosamente. Video aprobado por Google. Negocio visible en Google Maps y búsquedas locales.</div></td><td><span style="font-family:var(--mono);font-size:11px;color:var(--gray-lo)">SEO Local</span></td><td><span class="impact-critical">CRÍTICO</span></td></tr>
+          <tr><td><span class="status-badge status-progress">⟳ En curso</span></td><td><div class="task-name">Google Business — conseguir reseñas</div><div class="task-note">Primera reseña conseguida ✓. Objetivo: 3 reseñas mínimo. Enviar link de reseñas a Mike R. y Jennifer L.</div></td><td><span style="font-family:var(--mono);font-size:11px;color:var(--gray-lo)">SEO Local</span></td><td><span class="impact-critical">CRÍTICO</span></td></tr>
+          <tr class="done"><td><span class="status-badge status-done">✓ Hecho</span></td><td><div class="task-name done">Mejorar alt text de 424 imágenes</div><div class="task-note">324 alt texts en gallery.html + 7 en index.html actualizados con keywords locales. Live en producción.</div></td><td><span style="font-family:var(--mono);font-size:11px;color:var(--gray-lo)">Imágenes</span></td><td><span class="impact-high">ALTO</span></td></tr>
+          <tr><td><span class="status-badge status-todo">✗ Pendiente</span></td><td><div class="task-name">Schema AggregateRating + Reviews</div><div class="task-note">Marcar los 3 testimonios con schema para activar estrellas en Google. Esperar a tener reviews reales primero.</div></td><td><span style="font-family:var(--mono);font-size:11px;color:var(--gray-lo)">Schema</span></td><td><span class="impact-high">ALTO</span></td></tr>
+          <tr class="done"><td><span class="status-badge status-done">✓ Hecho</span></td><td><div class="task-name done">Keywords locales en cuerpo de texto</div><div class="task-note">6 secciones del body actualizadas: Residential, Commercial, Spray, How It Works, Contact, Fast Turnaround. Live en producción.</div></td><td><span style="font-family:var(--mono);font-size:11px;color:var(--gray-lo)">Contenido</span></td><td><span class="impact-high">ALTO</span></td></tr>
+          <tr><td><span class="status-badge status-todo">✗ Pendiente</span></td><td><div class="task-name">Optimización de imágenes (WebP + lazy loading)</div><div class="task-note">424 imágenes sin formato moderno. Afecta velocidad de carga y Core Web Vitals.</div></td><td><span style="font-family:var(--mono);font-size:11px;color:var(--gray-lo)">Imágenes</span></td><td><span class="impact-medium">MEDIO</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-label">Próximos 3 pasos para llegar a 85/100</div>
+    <div class="nextsteps">
+      <div class="ns-card">
+        <div class="ns-step">PASO 1 — ESTA SEMANA</div>
+        <div class="ns-title">Conseguir 3 reseñas en Google Business</div>
+        <div class="ns-desc">Enviar el link de reseñas a Mike R. y Jennifer L. Con 3 reseñas de 5 estrellas el negocio aparece en el mapa local de Google.</div>
+        <div class="ns-impact high">⚡ Impacto: Crítico para SEO local</div>
+      </div>
+      <div class="ns-card">
+        <div class="ns-step">PASO 2 — CUANDO TENGAS REVIEWS</div>
+        <div class="ns-title">Schema AggregateRating con estrellas reales</div>
+        <div class="ns-desc">Añadir JSON-LD con las reseñas reales de Google para activar las estrellas en los resultados de búsqueda. Puede aumentar el CTR hasta un 35%.</div>
+        <div class="ns-impact high">↑ Impacto: Alto para CTR orgánico</div>
+      </div>
+      <div class="ns-card">
+        <div class="ns-step">PASO 3 — SIGUIENTE SPRINT</div>
+        <div class="ns-title">Optimización imágenes WebP + lazy loading</div>
+        <div class="ns-desc">Convertir 424 imágenes a WebP y agregar loading="lazy". Mejora los Core Web Vitals y el posicionamiento general.</div>
+        <div class="ns-impact medium">↑ Impacto: Medio para velocidad</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer>
+  <div class="footer-brand">
+    <svg width="22" height="22" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="10,10 70,10 90,90 10,90" fill="none" stroke="#2A2A2A" stroke-width="1.5" stroke-linejoin="round"/>
+      <line x1="10" y1="10" x2="10" y2="90" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="10" y1="10" x2="90" y2="90" stroke="#A855F7" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="50" y1="50" x2="70" y2="10" stroke="#A855F7" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="10" cy="10" r="5.5" fill="#A855F7"/>
+      <circle cx="50" cy="50" r="4" fill="#A855F7"/>
+      <circle cx="70" cy="10" r="4" fill="#C084FC"/>
+      <circle cx="90" cy="90" r="5.5" fill="#A855F7"/>
+    </svg>
+    <div>
+      <div class="footer-wordmark">NOMA<span>DIGITALK</span></div>
+      <div class="footer-tagline">Growth &amp; Automation Studio</div>
+    </div>
+  </div>
+  <div class="footer-note">Diagnóstico Digital · JD Pro Painting · mayo 2026</div>
+</footer>
+
+</body>
+</html>
